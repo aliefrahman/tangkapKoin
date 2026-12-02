@@ -1,3 +1,5 @@
+import './style.css';
+import Phaser from 'phaser';
 import MenuScene from './scenes/MenuScene.js';
 import PlayScene from './scenes/PlayScene.js';
 import PauseScene from './scenes/PauseScene.js';
@@ -9,7 +11,7 @@ const config = {
     parent: 'game-container',
     width: 800,
     height: 600,
-    backgroundColor: '#0f172a', // Selaras dengan bg-slate-900 Tailwind
+    backgroundColor: '#0f172a',
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH
@@ -23,7 +25,6 @@ const config = {
 
 new Phaser.Game(config);
 
-// Sinkronisasi Tombol Audio di Header Tailwind
 const muteBtn = document.getElementById('btn-mute');
 const muteDot = document.getElementById('mute-dot');
 const muteLabel = document.getElementById('mute-label');

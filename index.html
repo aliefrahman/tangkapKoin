@@ -5,30 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tangkap Koin — Phaser 3 & Tailwind CSS v4</title>
 
-    <!-- Font Modern: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS v4 Browser Runtime -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <style type="text/tailwindcss">
-        @theme {
-            --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-            --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-        }
-    </style>
-
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
 </head>
 <body class="min-h-dvh bg-slate-950 text-slate-100 font-sans antialiased flex flex-col items-center justify-center p-3 sm:p-6 overflow-hidden select-none relative">
 
-    <!-- Efek Cahaya Latar (Ambient Glow) -->
-    <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_rgba(14,165,233,0.16),_transparent_60%),radial-gradient(ellipse_at_bottom,_rgba(99,102,241,0.12),_transparent_60%)]"></div>
+    <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.16),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(99,102,241,0.12),transparent_60%)]"></div>
 
-    <!-- Bilah Header Atas -->
-    <header class="w-full max-w-[800px] mb-3 px-4 py-2.5 rounded-2xl bg-slate-900/75 border border-slate-800/80 backdrop-blur-md flex items-center justify-between shadow-lg">
+    <header class="w-full max-w-200 mb-3 px-4 py-2.5 rounded-2xl bg-slate-900/75 border border-slate-800/80 backdrop-blur-md flex items-center justify-between shadow-lg">
         <div class="flex items-center gap-3">
             <span class="size-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
             <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-slate-100">
@@ -39,20 +24,17 @@
             </span>
         </div>
 
-        <!-- Tombol Mute Cepat di Luar Kanvas -->
         <button id="btn-mute" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 border border-slate-700/70 transition cursor-pointer active:scale-95">
             <span id="mute-dot" class="size-2 rounded-full bg-emerald-400"></span>
             <span id="mute-label">Suara: Aktif</span>
         </button>
     </header>
 
-    <!-- Bingkai Utama Kanvas Phaser -->
-    <main class="w-full max-w-[800px] relative">
-        <div id="game-container" class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900/90 border border-slate-800/90 ring-1 ring-white/10 shadow-[0_20px_60px_-15px_rgba(2,132,199,0.28)] touch-none"></div>
+    <main class="w-full max-w-200 relative">
+        <div id="game-container" class="w-full aspect-4/3 rounded-2xl overflow-hidden bg-slate-900/90 border border-slate-800/90 ring-1 ring-white/10 shadow-[0_20px_60px_-15px_rgba(2,132,199,0.28)] touch-none"></div>
     </main>
 
-    <!-- Panduan Kontrol Bawah -->
-    <footer class="w-full max-w-[800px] mt-3 px-4 py-2 rounded-xl bg-slate-900/40 border border-slate-800/50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <footer class="w-full max-w-200 mt-3 px-4 py-2 rounded-xl bg-slate-900/40 border border-slate-800/50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
         <div class="flex items-center gap-2">
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">←</kbd>
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">→</kbd>
@@ -67,6 +49,6 @@
         </div>
     </footer>
 
-    <script type="module" src="main.js"></script>
+    <script type="module" src="/src/main.js"></script>
 </body>
 </html>

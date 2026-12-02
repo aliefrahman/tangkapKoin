@@ -1,3 +1,5 @@
+import Phaser from 'phaser';
+
 export default class Starfield {
     constructor(scene, count = 90) {
         this.scene = scene;

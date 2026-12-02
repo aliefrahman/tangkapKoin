@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { sfx } from '../utils/sfx.js';
 import Starfield from '../utils/starfield.js';
 
