@@ -13,6 +13,10 @@ export default class PauseScene extends Phaser.Scene {
         this.scale.on('resize', this.handleResize, this);
         this.events.once('shutdown', () => {
             this.scale.off('resize', this.handleResize, this);
+            if (this.onMuteChanged) {
+                window.removeEventListener('sfx-mute-changed', this.onMuteChanged);
+                this.onMuteChanged = null;
+            }
         });
 
         this.input.keyboard.once('keydown-ESC', () => this.resumeGame());
@@ -88,14 +92,14 @@ export default class PauseScene extends Phaser.Scene {
             () => sfx.toggleMute()
         );
 
-        const onMuteChanged = (e) => {
+        if (this.onMuteChanged) {
+            window.removeEventListener('sfx-mute-changed', this.onMuteChanged);
+        }
+        this.onMuteChanged = (e) => {
             const style = getMuteStyle(e.detail);
             muteCtrl.update(style.label, style.base, style.hover);
         };
-        window.addEventListener('sfx-mute-changed', onMuteChanged);
-        this.events.once('shutdown', () => {
-            window.removeEventListener('sfx-mute-changed', onMuteChanged);
-        });
+        window.addEventListener('sfx-mute-changed', this.onMuteChanged);
 
         this.createRoundedButton(cx, firstY + stepY * 2, btnW, btnH, 'ULANGI', 0x334155, 0x475569, () => {
             sfx.click();
