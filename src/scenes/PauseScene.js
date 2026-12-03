@@ -7,79 +7,107 @@ export default class PauseScene extends Phaser.Scene {
     }
 
     create() {
-        // Latar gelap semi-transparan menutupi PlayScene (slate-950/80)
-        this.add.rectangle(400, 300, 800, 600, 0x020617, 0.8);
+        this.uiGroup = this.add.group();
+        this.renderUI();
 
-        // Panel kartu menu jeda (slate-800/95 dengan border sky-400/40)
+        this.scale.on('resize', this.handleResize, this);
+        this.events.once('shutdown', () => {
+            this.scale.off('resize', this.handleResize, this);
+        });
+
+        this.input.keyboard.once('keydown-ESC', () => this.resumeGame());
+        this.input.keyboard.once('keydown-P', () => this.resumeGame());
+        this.input.keyboard.on('keydown-M', () => sfx.toggleMute());
+    }
+
+    handleResize() {
+        if (!this.scene.isActive()) return;
+        this.renderUI();
+    }
+
+    renderUI() {
+        this.uiGroup.clear(true, true);
+
+        const width = this.scale.width;
+        const height = this.scale.height;
+        const cx = width / 2;
+        const cy = height / 2;
+
+        const device = this.registry.get('device') || { mode: 'desktop' };
+        const isMobile = device.mode === 'mobile';
+        const cardW = Math.min(width - 32, isMobile ? 340 : 410);
+        const cardH = isMobile ? 390 : 420;
+        const cardX = cx - cardW / 2;
+        const cardY = cy - cardH / 2;
+
+        // Latar overlay gelap
+        const overlay = this.add.rectangle(cx, cy, width, height, 0x020617, 0.82);
+        this.uiGroup.add(overlay);
+
+        // Kartu modal
         const card = this.add.graphics();
-        card.fillStyle(0x1e293b, 0.95);
-        card.lineStyle(1.5, 0x38bdf8, 0.4);
-        card.fillRoundedRect(200, 85, 400, 430, 24);
-        card.strokeRoundedRect(200, 85, 400, 430, 24);
+        card.fillStyle(0x1e293b, 0.96);
+        card.lineStyle(1.5, 0x38bdf8, 0.45);
+        card.fillRoundedRect(cardX, cardY, cardW, cardH, 24);
+        card.strokeRoundedRect(cardX, cardY, cardW, cardH, 24);
+        this.uiGroup.add(card);
 
-        this.add.text(400, 128, 'SISTEM DIJEDA', {
+        this.uiGroup.add(this.add.text(cx, cardY + 38, 'SISTEM DIJEDA', {
             fontFamily: '"JetBrains Mono", monospace',
-            fontSize: '13px',
+            fontSize: '12px',
             fontStyle: 'bold',
             color: '#38bdf8'
-        }).setOrigin(0.5);
+        }).setOrigin(0.5));
 
-        this.add.text(400, 166, 'PERMAINAN DIJEDA', {
+        this.uiGroup.add(this.add.text(cx, cardY + 72, 'PERMAINAN DIJEDA', {
             fontFamily: '"Plus Jakarta Sans", sans-serif',
-            fontSize: '26px',
+            fontSize: isMobile ? '22px' : '26px',
             fontStyle: '800',
             color: '#f8fafc'
-        }).setOrigin(0.5);
+        }).setOrigin(0.5));
 
-        // Tombol 1: Lanjutkan
-        this.createRoundedButton(400, 232, 260, 48, 'LANJUTKAN', 0x059669, 0x10b981, () => {
+        const btnW = Math.min(cardW - 48, 260);
+        const btnH = isMobile ? 44 : 48;
+        const stepY = isMobile ? 56 : 62;
+        const firstY = cardY + (isMobile ? 132 : 144);
+
+        this.createRoundedButton(cx, firstY, btnW, btnH, 'LANJUTKAN', 0x059669, 0x10b981, () => {
             this.resumeGame();
         });
 
-        // Tombol 2: Toggle Mute / Unmute Suara
         const getMuteStyle = (muted) => ({
             label: muted ? 'SUARA: MATI' : 'SUARA: AKTIF',
-            base: muted ? 0xe11d48 : 0x0284c7,  // rose-600 : sky-600
-            hover: muted ? 0xf43f5e : 0x0ea5e9  // rose-500 : sky-500
+            base: muted ? 0xe11d48 : 0x0284c7,
+            hover: muted ? 0xf43f5e : 0x0ea5e9
         });
 
         const initMute = getMuteStyle(sfx.isMuted);
         const muteCtrl = this.createRoundedButton(
-            400, 294, 260, 48,
+            cx, firstY + stepY, btnW, btnH,
             initMute.label, initMute.base, initMute.hover,
             () => sfx.toggleMute()
         );
 
-        // Sinkronisasi dua arah dengan tombol Mute di header HTML
         const onMuteChanged = (e) => {
             const style = getMuteStyle(e.detail);
             muteCtrl.update(style.label, style.base, style.hover);
         };
         window.addEventListener('sfx-mute-changed', onMuteChanged);
-
-        // Bersihkan listener window saat PauseScene ditutup agar tidak bocor memori
         this.events.once('shutdown', () => {
             window.removeEventListener('sfx-mute-changed', onMuteChanged);
         });
 
-        // Tombol 3: Ulangi Permainan
-        this.createRoundedButton(400, 356, 260, 48, 'ULANGI', 0x334155, 0x475569, () => {
+        this.createRoundedButton(cx, firstY + stepY * 2, btnW, btnH, 'ULANGI', 0x334155, 0x475569, () => {
             sfx.click();
             this.scene.stop('PlayScene');
             this.scene.start('PlayScene');
         });
 
-        // Tombol 4: Keluar ke Menu Utama
-        this.createRoundedButton(400, 418, 260, 48, 'MENU UTAMA', 0x334155, 0x475569, () => {
+        this.createRoundedButton(cx, firstY + stepY * 3, btnW, btnH, 'MENU UTAMA', 0x334155, 0x475569, () => {
             sfx.click();
             this.scene.stop('PlayScene');
             this.scene.start('MenuScene');
         });
-
-        // Pintasan keyboard
-        this.input.keyboard.once('keydown-ESC', () => this.resumeGame());
-        this.input.keyboard.once('keydown-P', () => this.resumeGame());
-        this.input.keyboard.on('keydown-M', () => sfx.toggleMute());
     }
 
     resumeGame() {
@@ -94,6 +122,8 @@ export default class PauseScene extends Phaser.Scene {
         let isHovered = false;
 
         const bg = this.add.graphics();
+        this.uiGroup.add(bg);
+
         const draw = (color) => {
             bg.clear();
             bg.fillStyle(color, 1);
@@ -103,22 +133,18 @@ export default class PauseScene extends Phaser.Scene {
 
         const zone = this.add.zone(x, y, width, height)
             .setInteractive({ useHandCursor: true });
+        this.uiGroup.add(zone);
 
         const textObj = this.add.text(x, y, label, {
             fontFamily: '"Plus Jakarta Sans", sans-serif',
-            fontSize: '16px',
+            fontSize: '15px',
             fontStyle: '700',
             color: '#ffffff'
         }).setOrigin(0.5);
+        this.uiGroup.add(textObj);
 
-        zone.on('pointerover', () => {
-            isHovered = true;
-            draw(currentHover);
-        });
-        zone.on('pointerout', () => {
-            isHovered = false;
-            draw(currentBase);
-        });
+        zone.on('pointerover', () => { isHovered = true; draw(currentHover); });
+        zone.on('pointerout', () => { isHovered = false; draw(currentBase); });
         zone.on('pointerdown', onClick);
 
         return {
