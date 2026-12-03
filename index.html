@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="h-dvh w-dvw bg-slate-950 text-slate-100 font-sans antialiased flex flex-col items-center justify-center overflow-hidden select-none relative
-    is-desktop:p-6
+    is-desktop:p-4
     is-tablet:p-4
     is-mobile:p-0">
 
@@ -25,7 +25,7 @@
 
     <!-- Header Adaptif per Perangkat -->
     <header class="w-full flex items-center justify-between z-20 transition-all
-        is-desktop:max-w-[820px] is-desktop:mb-3 is-desktop:px-4 is-desktop:py-2.5 is-desktop:rounded-2xl is-desktop:bg-slate-900/80 is-desktop:border is-desktop:border-slate-800/80 is-desktop:backdrop-blur-md is-desktop:shadow-lg
+        is-desktop:max-w-[1280px] is-desktop:mb-2.5 is-desktop:px-5 is-desktop:py-2.5 is-desktop:rounded-2xl is-desktop:bg-slate-900/80 is-desktop:border is-desktop:border-slate-800/80 is-desktop:backdrop-blur-md is-desktop:shadow-lg
         is-tablet:max-w-[1024px] is-tablet:mb-3 is-tablet:px-5 is-tablet:py-3 is-tablet:rounded-2xl is-tablet:bg-slate-900/85 is-tablet:border is-tablet:border-sky-500/25 is-tablet:backdrop-blur-md is-tablet:shadow-xl
         is-mobile:shrink-0 is-mobile:px-3.5 is-mobile:pb-2 is-mobile:pt-safe is-mobile:bg-slate-900/90 is-mobile:border-b is-mobile:border-slate-800/80 is-mobile:backdrop-blur-md">
 
@@ -60,17 +60,17 @@
 
     <!-- Kontainer Kanvas Utama -->
     <main class="w-full flex items-center justify-center relative overflow-hidden
-        is-desktop:max-w-[820px]
+        is-desktop:max-w-[1280px] is-desktop:flex-1
         is-tablet:max-w-[1024px] is-tablet:flex-1
         is-mobile:flex-1 is-mobile:pb-safe">
         <div id="game-container" class="w-full h-full overflow-hidden bg-slate-900 touch-none
-            is-desktop:aspect-[4/3] is-desktop:h-auto is-desktop:rounded-2xl is-desktop:border is-desktop:border-slate-800/90 is-desktop:ring-1 is-desktop:ring-white/10 is-desktop:shadow-[0_20px_60px_-15px_rgba(2,132,199,0.28)]
+            is-desktop:rounded-2xl is-desktop:border is-desktop:border-slate-800/90 is-desktop:ring-1 is-desktop:ring-white/10 is-desktop:shadow-[0_20px_60px_-15px_rgba(2,132,199,0.28)]
             is-tablet:rounded-3xl is-tablet:border is-tablet:border-slate-700/80 is-tablet:ring-1 is-tablet:ring-sky-400/15 is-tablet:shadow-2xl
             is-mobile:rounded-none"></div>
     </main>
 
     <!-- Footer Panduan Keyboard (Khusus PC / Desktop) -->
-    <footer class="hidden is-desktop:flex w-full max-w-[820px] mt-3 px-4 py-2 rounded-xl bg-slate-900/40 border border-slate-800/50 items-center justify-between gap-2 text-xs text-slate-400">
+    <footer class="hidden is-desktop:flex w-full max-w-[1280px] mt-2.5 px-5 py-2 rounded-xl bg-slate-900/40 border border-slate-800/50 items-center justify-between gap-2 text-xs text-slate-400">
         <div class="flex items-center gap-2">
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">←</kbd>
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">→</kbd>
@@ -83,9 +83,6 @@
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">M</kbd>
             <span>Bisu</span>
         </div>
-        <div class="flex items-center gap-2">
-         <a href="https://github.com/aliefrahman/tangkapKoin" target="_blank" rel="noopener noreferrer" class="font-mono text-sky-400 hover:text-sky-300 underline underline-offset-2 transition">https://github.com/aliefrahman/tangkapKoin</a>
-     </div>
     </footer>
 
     <script type="module" src="/src/main.js"></script>
