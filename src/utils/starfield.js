@@ -4,8 +4,9 @@ export default class Starfield {
     constructor(scene, count = 90) {
         this.scene = scene;
         this.stars = [];
+        this.width = scene.scale.width;
+        this.height = scene.scale.height;
 
-        // 3 lapisan kedalaman: jauh (lambat/redup), menengah, dan dekat (cepat/terang)
         const layers = [
             { radius: 1.0, speed: 28, alpha: 0.35, colors: [0x94a3b8] },
             { radius: 1.6, speed: 68, alpha: 0.65, colors: [0xe2e8f0, 0xbae6fd] },
@@ -17,11 +18,10 @@ export default class Starfield {
             const layerIndex = ratio < 0.5 ? 0 : ratio < 0.82 ? 1 : 2;
             const cfg = layers[layerIndex];
 
-            const x = Phaser.Math.Between(0, 800);
-            const y = Phaser.Math.Between(0, 600);
+            const x = Phaser.Math.Between(0, this.width);
+            const y = Phaser.Math.Between(0, this.height);
             const color = Phaser.Utils.Array.GetRandom(cfg.colors);
 
-            // setDepth(-5) memastikan seluruh bintang berada di lapisan paling belakang
             const dot = scene.add.circle(x, y, cfg.radius, color, cfg.alpha)
                 .setDepth(-5);
 
@@ -35,6 +35,17 @@ export default class Starfield {
         }
     }
 
+    resize(width, height) {
+        this.width = width;
+        this.height = height;
+        for (let i = 0; i < this.stars.length; i++) {
+            this.stars[i].dot.setPosition(
+                Phaser.Math.Between(0, width),
+                Phaser.Math.Between(0, height)
+            );
+        }
+    }
+
     update(time, delta, speedMultiplier = 1) {
         const dt = delta / 1000;
 
@@ -42,13 +53,11 @@ export default class Starfield {
             const star = this.stars[i];
             star.dot.y += star.speed * speedMultiplier * dt;
 
-            // Kembalikan bintang ke atas layar setelah melewati batas bawah
-            if (star.dot.y > 608) {
+            if (star.dot.y > this.height + 8) {
                 star.dot.y = -8;
-                star.dot.x = Phaser.Math.Between(0, 800);
+                star.dot.x = Phaser.Math.Between(0, this.width);
             }
 
-            // Efek kelap-kelip halus untuk lapisan menengah dan dekat
             if (star.twinkle) {
                 const pulse = Math.sin(time * 0.0035 + star.phase) * 0.2;
                 star.dot.setAlpha(Phaser.Math.Clamp(star.baseAlpha + pulse, 0.15, 1));

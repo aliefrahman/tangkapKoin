@@ -2,43 +2,79 @@
 <html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tangkap Koin — Phaser 3 & Tailwind CSS v4</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Tangkap Koin — Phaser 3 PWA</title>
+
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tangkap Koin">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body class="min-h-dvh bg-slate-950 text-slate-100 font-sans antialiased flex flex-col items-center justify-center p-3 sm:p-6 overflow-hidden select-none relative">
+<body class="h-dvh w-dvw bg-slate-950 text-slate-100 font-sans antialiased flex flex-col items-center justify-center overflow-hidden select-none relative
+    is-desktop:p-6
+    is-tablet:p-4
+    is-mobile:p-0">
 
-    <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.16),transparent_60%),radial-gradient(ellipse_at_bottom,rgba(99,102,241,0.12),transparent_60%)]"></div>
+    <!-- Cahaya Latar Ambient -->
+    <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_rgba(14,165,233,0.18),_transparent_60%),radial-gradient(ellipse_at_bottom,_rgba(99,102,241,0.14),_transparent_60%)]"></div>
 
-    <header class="w-full max-w-200 mb-3 px-4 py-2.5 rounded-2xl bg-slate-900/75 border border-slate-800/80 backdrop-blur-md flex items-center justify-between shadow-lg">
-        <div class="flex items-center gap-3">
+    <!-- Header Adaptif per Perangkat -->
+    <header class="w-full flex items-center justify-between z-20 transition-all
+        is-desktop:max-w-[820px] is-desktop:mb-3 is-desktop:px-4 is-desktop:py-2.5 is-desktop:rounded-2xl is-desktop:bg-slate-900/80 is-desktop:border is-desktop:border-slate-800/80 is-desktop:backdrop-blur-md is-desktop:shadow-lg
+        is-tablet:max-w-[1024px] is-tablet:mb-3 is-tablet:px-5 is-tablet:py-3 is-tablet:rounded-2xl is-tablet:bg-slate-900/85 is-tablet:border is-tablet:border-sky-500/25 is-tablet:backdrop-blur-md is-tablet:shadow-xl
+        is-mobile:shrink-0 is-mobile:px-3.5 is-mobile:pb-2 is-mobile:pt-safe is-mobile:bg-slate-900/90 is-mobile:border-b is-mobile:border-slate-800/80 is-mobile:backdrop-blur-md">
+
+        <div class="flex items-center gap-2.5">
             <span class="size-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8]"></span>
-            <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-slate-100">
+            <h1 class="text-sm is-tablet:text-base is-desktop:text-base font-extrabold tracking-wide text-slate-100">
                 TANGKAP KOIN
             </h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                ARCADE EDITION
+            <span id="device-badge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] is-tablet:text-xs font-mono font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                DETECTING...
             </span>
         </div>
 
-        <button id="btn-mute" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 border border-slate-700/70 transition cursor-pointer active:scale-95">
-            <span id="mute-dot" class="size-2 rounded-full bg-emerald-400"></span>
-            <span id="mute-label">Suara: Aktif</span>
-        </button>
+        <div class="flex items-center gap-2">
+            <!-- Tombol Instal PWA -->
+            <button id="btn-install" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition cursor-pointer active:scale-95">
+                <span>Instal</span>
+            </button>
+
+            <!-- Tombol Layar Penuh (Tampil pada iPad/Tablet & Mobile) -->
+            <button id="btn-fullscreen" type="button" class="hidden is-tablet:inline-flex is-mobile:inline-flex items-center justify-center px-2.5 py-1.5 is-tablet:px-3.5 is-tablet:py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition cursor-pointer active:scale-95" title="Layar Penuh">
+                <span id="fullscreen-label">Layar Penuh</span>
+            </button>
+
+            <!-- Tombol Mute Suara -->
+            <button id="btn-mute" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 is-tablet:px-4 is-tablet:py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 border border-slate-700/70 transition cursor-pointer active:scale-95">
+                <span id="mute-dot" class="size-2 rounded-full bg-emerald-400"></span>
+                <span id="mute-label">Suara</span>
+            </button>
+        </div>
     </header>
 
-    <main class="w-full max-w-200 relative">
-        <div id="game-container" class="w-full aspect-4/3 rounded-2xl overflow-hidden bg-slate-900/90 border border-slate-800/90 ring-1 ring-white/10 shadow-[0_20px_60px_-15px_rgba(2,132,199,0.28)] touch-none"></div>
+    <!-- Kontainer Kanvas Utama -->
+    <main class="w-full flex items-center justify-center relative overflow-hidden
+        is-desktop:max-w-[820px]
+        is-tablet:max-w-[1024px] is-tablet:flex-1
+        is-mobile:flex-1 is-mobile:pb-safe">
+        <div id="game-container" class="w-full h-full overflow-hidden bg-slate-900 touch-none
+            is-desktop:aspect-[4/3] is-desktop:h-auto is-desktop:rounded-2xl is-desktop:border is-desktop:border-slate-800/90 is-desktop:ring-1 is-desktop:ring-white/10 is-desktop:shadow-[0_20px_60px_-15px_rgba(2,132,199,0.28)]
+            is-tablet:rounded-3xl is-tablet:border is-tablet:border-slate-700/80 is-tablet:ring-1 is-tablet:ring-sky-400/15 is-tablet:shadow-2xl
+            is-mobile:rounded-none"></div>
     </main>
 
-    <footer class="w-full max-w-200 mt-3 px-4 py-2 rounded-xl bg-slate-900/40 border border-slate-800/50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <!-- Footer Panduan Keyboard (Khusus PC / Desktop) -->
+    <footer class="hidden is-desktop:flex w-full max-w-[820px] mt-3 px-4 py-2 rounded-xl bg-slate-900/40 border border-slate-800/50 items-center justify-between gap-2 text-xs text-slate-400">
         <div class="flex items-center gap-2">
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">←</kbd>
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">→</kbd>
-            <span>atau Geser / Tap Layar untuk bergerak</span>
+            <span>atau Geser / Klik Layar untuk bergerak</span>
         </div>
         <div class="flex items-center gap-2">
             <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px] border border-slate-700">P</kbd>

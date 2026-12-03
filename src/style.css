@@ -4,3 +4,18 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
+
+@custom-variant is-desktop (&:where([data-device="desktop"], [data-device="desktop"] *));
+@custom-variant is-tablet (&:where([data-device="tablet"], [data-device="tablet"] *));
+@custom-variant is-mobile (&:where([data-device="mobile"], [data-device="mobile"] *));
+@custom-variant is-portrait (&:where([data-orientation="portrait"], [data-orientation="portrait"] *));
+@custom-variant is-landscape (&:where([data-orientation="landscape"], [data-orientation="landscape"] *));
+
+@layer utilities {
+  .pt-safe {
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
